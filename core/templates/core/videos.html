@@ -1,0 +1,24 @@
+{% extends 'core/base.html' %}
+{% block title %}Videos{% endblock %}
+{% block content %}
+<h2>Listado de Videos</h2>
+<ul class="list-group mb-4">
+{% for video in videos %}
+<li class="list-group-item">
+<h5>{{ video.titulo }}</h5>
+<p>{{ video.descripcion }}</p>
+<a href="{{ video.url }}" target="_blank">Abrir enlace del video</a>
+<small class="d-block text-muted">Publicado: {{ video.fecha_publicacion }}</small>
+</li>
+{% empty %}
+<li class="list-group-item">No hay videos aún.</li>
+{% endfor %}
+</ul>
+
+<h3>Agregar Video</h3>
+<form method="post" novalidate>
+{% csrf_token %}
+{{ form.as_p }}
+<button class="btn btn-primary" type="submit">Guardar</button>
+</form>
+{% endblock %}
